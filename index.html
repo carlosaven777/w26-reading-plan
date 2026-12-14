@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Nee Reading">
-    <meta name="theme-color" content="#244738">
+    <meta name="theme-color" content="#1e3a2f">
     <meta name="description" content="3-Week LSM Reading Plan for Watchman Nee's Song of Songs and The God of Abraham, Isaac and Jacob">
 
     <!-- Embedded SVG App Icon (Forest Green Open Book with Gold Cross & Ribbon) -->
@@ -36,8 +36,8 @@
             --text-primary: #181E20;
             --text-secondary: #465054;
             --text-muted: #6B767A;
-            --forest: #244738;
-            --forest-dark: #193328;
+            --forest: #1e3a2f;
+            --forest-dark: #152921;
             --forest-light: #E6F0EC;
             --terracotta: #9E472A;
             --terracotta-light: #F9EBE6;
@@ -54,11 +54,16 @@
             --radius-sm: 6px;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             background-color: var(--bg-page);
             color: var(--text-primary);
             font-family: var(--sans);
-            line-height: 1.5;
+            line-height: 1.45;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -66,48 +71,40 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
 
-        /* Sticky Header */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 20;
-            background-color: rgba(252, 251, 248, 0.97);
-            border-bottom: 1px solid var(--border-light);
-            box-shadow: 0 2px 10px rgba(24, 30, 32, 0.04);
-            padding-top: env(safe-area-inset-top);
-        }
-
         .container {
             max-width: 880px;
             width: 100%;
             margin: 0 auto;
-            padding: 0 16px;
+            padding: 0 14px;
         }
 
-        .header-inner {
-            padding: 16px 0;
+        /* Compact Natural-Scrolling Top Header */
+        .app-banner {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+            padding-top: calc(12px + env(safe-area-inset-top));
+            padding-bottom: 12px;
         }
 
-        .header-top {
+        .banner-top {
             display: flex;
-            flex-wrap: wrap;
+            align-items: flex-start;
             justify-content: space-between;
-            align-items: flex-end;
             gap: 12px;
         }
 
         .eyebrow {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
-            letter-spacing: 0.07em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             color: var(--forest);
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         h1 {
             font-family: var(--serif);
-            font-size: clamp(20px, 3vw, 27px);
+            font-size: clamp(18px, 4.4vw, 25px);
             font-weight: 700;
             color: var(--text-primary);
             line-height: 1.2;
@@ -115,11 +112,12 @@
 
         .progress-summary {
             text-align: right;
+            flex-shrink: 0;
         }
 
         .progress-pct {
             font-family: var(--serif);
-            font-size: 26px;
+            font-size: 22px;
             font-weight: 700;
             color: var(--forest);
             line-height: 1;
@@ -127,25 +125,25 @@
 
         .progress-pct span {
             font-family: var(--sans);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 500;
             color: var(--text-secondary);
         }
 
         .progress-detail {
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-secondary);
-            margin-top: 4px;
+            margin-top: 3px;
         }
 
         /* Progress Track */
         .progress-track {
             width: 100%;
-            height: 8px;
+            height: 6px;
             background-color: var(--bg-pill);
             border-radius: 999px;
             overflow: hidden;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .progress-fill {
@@ -156,23 +154,45 @@
             transition: width 0.3s ease;
         }
 
-        /* Toolbar */
+        /* Slim Single-Row Sticky Control Bar (~46px height) */
+        .sticky-bar {
+            position: sticky;
+            top: 0;
+            z-index: 25;
+            background-color: rgba(252, 251, 248, 0.97);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 8px rgba(24, 30, 32, 0.04);
+        }
+
         .toolbar {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            margin-top: 14px;
+            gap: 8px;
+            height: 46px;
         }
 
         .week-tabs {
-            display: inline-flex;
-            flex-wrap: wrap;
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            -webkit-overflow-scrolling: touch;
             background-color: var(--bg-pill);
             padding: 3px;
-            border-radius: var(--radius-md);
+            border-radius: 8px;
             gap: 2px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .week-tabs::-webkit-scrollbar {
+            display: none;
         }
 
         .week-btn {
@@ -180,11 +200,12 @@
             background: transparent;
             color: var(--text-secondary);
             font-family: var(--sans);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 6px 11px;
-            border-radius: 7px;
+            padding: 5px 9px;
+            border-radius: 6px;
             cursor: pointer;
+            flex-shrink: 0;
             transition: all 0.15s ease;
         }
 
@@ -195,38 +216,52 @@
         .week-btn.active {
             background-color: var(--bg-card);
             color: var(--text-primary);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
         }
 
         .toolbar-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .mini-progress-pill {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--forest);
+            background-color: var(--forest-light);
+            border: 1px solid var(--start-border);
+            padding: 4px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
         }
 
         .hide-label {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            font-weight: 500;
+            gap: 4px;
+            font-size: 11.5px;
+            font-weight: 600;
             color: var(--text-secondary);
             cursor: pointer;
             user-select: none;
-            padding: 4px 8px;
+            padding: 4px 7px;
             border-radius: var(--radius-sm);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            white-space: nowrap;
         }
 
         .hide-label:hover {
-            background-color: var(--bg-subtle);
             color: var(--text-primary);
+            border-color: var(--border-strong);
         }
 
         .hide-label input {
             accent-color: var(--forest);
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             cursor: pointer;
         }
 
@@ -236,18 +271,19 @@
             background-color: var(--forest);
             color: #FFFFFF;
             font-family: var(--sans);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 6px 12px;
+            padding: 5px 9px;
             border-radius: var(--radius-sm);
             cursor: pointer;
+            white-space: nowrap;
             transition: background-color 0.15s ease;
         }
 
         .install-btn.visible {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
         }
 
         .install-btn:hover {
@@ -259,11 +295,12 @@
             background-color: var(--bg-card);
             color: var(--text-secondary);
             font-family: var(--sans);
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
-            padding: 5px 10px;
+            padding: 4px 8px;
             border-radius: var(--radius-sm);
             cursor: pointer;
+            white-space: nowrap;
             transition: all 0.15s ease;
         }
 
@@ -276,20 +313,20 @@
         /* Main Schedule Area */
         main {
             flex: 1;
-            padding: 24px 0 40px;
+            padding: 14px 0 32px;
         }
 
         .schedule-list {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 12px;
         }
 
         /* Empty State */
         .empty-state {
             display: none;
             text-align: center;
-            padding: 48px 20px;
+            padding: 36px 16px;
             background-color: var(--bg-card);
             border: 1px solid var(--border-light);
             border-radius: var(--radius-lg);
@@ -301,12 +338,12 @@
 
         .empty-state h3 {
             font-family: var(--serif);
-            font-size: 20px;
+            font-size: 18px;
             margin-bottom: 6px;
         }
 
         .empty-state p {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-secondary);
         }
 
@@ -315,34 +352,34 @@
             background-color: var(--bg-subtle);
             border: 1px dashed var(--border-strong);
             border-radius: var(--radius-lg);
-            padding: 14px 18px;
+            padding: 12px 14px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 6px;
         }
 
         .rest-title {
             font-family: var(--serif);
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
             color: var(--forest);
         }
 
         .rest-sub {
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--text-secondary);
         }
 
         .rest-date {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             color: var(--text-muted);
             background-color: var(--bg-card);
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 999px;
             border: 1px solid var(--border-light);
         }
@@ -367,8 +404,8 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            padding: 12px 18px;
+            gap: 6px;
+            padding: 9px 14px;
             background-color: var(--bg-subtle);
             border-bottom: 1px solid var(--border-light);
         }
@@ -380,32 +417,32 @@
         .day-meta {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .day-num {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             color: #FFFFFF;
             background-color: var(--forest);
-            padding: 3px 8px;
-            border-radius: var(--radius-sm);
+            padding: 2px 7px;
+            border-radius: 5px;
         }
 
         .day-date {
             font-family: var(--serif);
-            font-size: 17px;
+            font-size: 15.5px;
             font-weight: 700;
             color: var(--text-primary);
         }
 
         .status-badge {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            padding: 3px 9px;
+            padding: 2px 8px;
             border-radius: 999px;
         }
 
@@ -430,7 +467,7 @@
         .day-actions {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .note-toggle-btn {
@@ -438,10 +475,10 @@
             background-color: var(--bg-card);
             color: var(--text-secondary);
             font-family: var(--sans);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 600;
-            padding: 4px 10px;
-            border-radius: var(--radius-sm);
+            padding: 3px 8px;
+            border-radius: 5px;
             cursor: pointer;
             transition: all 0.15s ease;
         }
@@ -461,8 +498,8 @@
         .book-row {
             display: flex;
             align-items: flex-start;
-            gap: 14px;
-            padding: 16px 18px;
+            gap: 11px;
+            padding: 12px 14px;
             cursor: pointer;
             transition: background-color 0.15s ease;
         }
@@ -476,8 +513,8 @@
         }
 
         .book-checkbox {
-            width: 20px;
-            height: 20px;
+            width: 19px;
+            height: 19px;
             margin-top: 2px;
             accent-color: var(--forest);
             cursor: pointer;
@@ -494,40 +531,41 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            margin-bottom: 4px;
+            gap: 4px;
+            margin-bottom: 3px;
         }
 
         .book-label-sos {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             color: var(--terracotta);
         }
 
         .book-label-pat {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             color: var(--forest);
         }
 
         .passage-pill {
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 600;
             color: var(--text-primary);
             background-color: var(--bg-pill);
-            padding: 2px 8px;
-            border-radius: var(--radius-sm);
+            padding: 1px 7px;
+            border-radius: 5px;
         }
 
         .book-heading {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--text-primary);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            line-height: 1.35;
         }
 
         .book-row.checked .book-heading {
@@ -539,12 +577,12 @@
         .markers-box {
             background-color: var(--bg-subtle);
             border: 1px solid var(--border-light);
-            border-radius: var(--radius-md);
-            padding: 10px 12px;
+            border-radius: 8px;
+            padding: 8px 10px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            font-size: 13px;
+            gap: 6px;
+            font-size: 12.5px;
         }
 
         .book-row.checked .markers-box {
@@ -554,51 +592,51 @@
         .marker-line {
             display: flex;
             align-items: flex-start;
-            gap: 8px;
+            gap: 7px;
         }
 
         .marker-line + .marker-line {
-            padding-top: 8px;
+            padding-top: 6px;
             border-top: 1px solid var(--border-light);
         }
 
         .badge-start {
             flex-shrink: 0;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 800;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
             background-color: var(--start-bg);
             color: var(--start-text);
             border: 1px solid var(--start-border);
-            padding: 2px 6px;
+            padding: 1px 5px;
             border-radius: 4px;
             margin-top: 2px;
         }
 
         .badge-end {
             flex-shrink: 0;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 800;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
             background-color: var(--end-bg);
             color: var(--end-text);
             border: 1px solid var(--end-border);
-            padding: 2px 6px;
+            padding: 1px 5px;
             border-radius: 4px;
             margin-top: 2px;
         }
 
         .marker-text {
             color: var(--text-primary);
-            line-height: 1.45;
+            line-height: 1.4;
         }
 
         /* Reflection Notes Drawer */
         .notes-drawer {
             display: none;
-            padding: 14px 18px 16px;
+            padding: 10px 14px 12px;
             background-color: var(--bg-subtle);
             border-top: 1px solid var(--border-light);
         }
@@ -609,22 +647,22 @@
 
         .notes-drawer label {
             display: block;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--text-secondary);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .notes-drawer textarea {
             width: 100%;
-            min-height: 70px;
-            padding: 10px 12px;
+            min-height: 64px;
+            padding: 8px 10px;
             font-family: var(--sans);
             font-size: 13px;
             color: var(--text-primary);
             background-color: var(--bg-card);
             border: 1px solid var(--border-strong);
-            border-radius: var(--radius-md);
+            border-radius: 8px;
             resize: vertical;
         }
 
@@ -655,20 +693,20 @@
             border-radius: var(--radius-lg);
             max-width: 400px;
             width: 100%;
-            padding: 22px;
+            padding: 20px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
         }
 
         .modal-box h3 {
             font-family: var(--serif);
-            font-size: 20px;
+            font-size: 19px;
             margin-bottom: 8px;
         }
 
         .modal-box p {
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--text-secondary);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .modal-buttons {
@@ -701,7 +739,7 @@
 
         footer {
             text-align: center;
-            padding: 24px 16px 32px;
+            padding: 20px 14px 28px;
             border-top: 1px solid var(--border-light);
             font-size: 12px;
             color: var(--text-muted);
@@ -710,76 +748,148 @@
         footer blockquote {
             font-family: var(--serif);
             font-style: italic;
-            font-size: 15px;
+            font-size: 14px;
             color: var(--text-primary);
             margin-bottom: 4px;
         }
 
+        .footer-actions {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .offline-pill {
             display: inline-block;
-            margin-top: 8px;
             font-size: 11px;
             font-weight: 600;
             color: var(--forest);
             background-color: var(--forest-light);
             border: 1px solid var(--start-border);
-            padding: 2px 10px;
+            padding: 3px 10px;
             border-radius: 999px;
         }
 
-        @media (max-width: 600px) {
-            .progress-summary {
-                text-align: left;
-                width: 100%;
-                display: flex;
-                align-items: baseline;
-                justify-content: space-between;
-                padding-top: 6px;
-                border-top: 1px solid var(--border-light);
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 10px;
             }
-            .book-row {
-                padding: 14px;
+            .app-banner {
+                padding-top: calc(8px + env(safe-area-inset-top));
+                padding-bottom: 8px;
+            }
+            .eyebrow {
+                font-size: 9.5px;
+                margin-bottom: 2px;
+            }
+            h1 {
+                font-size: 17px;
+            }
+            .progress-pct {
+                font-size: 19px;
+            }
+            .progress-detail {
+                font-size: 10.5px;
+            }
+            .progress-track {
+                height: 5px;
+                margin-top: 7px;
+            }
+            .toolbar {
+                height: 42px;
+                gap: 6px;
+            }
+            .week-btn {
+                font-size: 11px;
+                padding: 4px 7px;
+            }
+            .hide-label {
+                font-size: 11px;
+                padding: 3px 6px;
+            }
+            .hide-text-full {
+                display: none;
+            }
+            main {
+                padding: 10px 0 24px;
+            }
+            .schedule-list {
+                gap: 10px;
             }
             .day-header {
-                padding: 10px 14px;
+                padding: 7px 11px;
+            }
+            .day-date {
+                font-size: 14.5px;
+            }
+            .book-row {
+                padding: 10px 11px;
+                gap: 9px;
+            }
+            .book-heading {
+                font-size: 13.5px;
+                margin-bottom: 6px;
+            }
+            .markers-box {
+                padding: 7px 9px;
+                gap: 5px;
+                font-size: 12px;
+            }
+            .marker-line + .marker-line {
+                padding-top: 5px;
+            }
+        }
+
+        @media (min-width: 641px) {
+            .hide-text-short {
+                display: none;
             }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="container header-inner">
-            <div class="header-top">
+    <!-- Compact Top Header (Scrolls away naturally so reading cards have maximum room) -->
+    <div class="app-banner">
+        <div class="container">
+            <div class="banner-top">
                 <div>
-                    <div class="eyebrow">Watchman Nee (LSM Editions) &bull; Dec 14, 2026 – Jan 2, 2027 (Skipping Lord’s Days)</div>
+                    <div class="eyebrow">Watchman Nee (LSM) &bull; Dec 14, 2026 – Jan 2, 2027 (No Sundays)</div>
                     <h1>Song of Songs &amp; The God of Abraham, Isaac and Jacob</h1>
                 </div>
                 <div class="progress-summary">
-                    <div class="progress-pct"><span id="pct-num" style="font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--forest);">0%</span> <span>complete</span></div>
-                    <div class="progress-detail" id="progress-counts">0/36 readings &bull; 0/18 days completed</div>
+                    <div class="progress-pct"><span id="pct-num" style="font-family: var(--serif); font-size: inherit; font-weight: 700; color: var(--forest);">0%</span> <span>done</span></div>
+                    <div class="progress-detail" id="progress-counts">0/36 &bull; 0/18 days</div>
                 </div>
             </div>
-
             <div class="progress-track">
                 <div class="progress-fill" id="progress-bar"></div>
             </div>
+        </div>
+    </div>
 
+    <!-- Slim Single-Row Sticky Control Bar (~42-46px tall) -->
+    <header class="sticky-bar">
+        <div class="container">
             <div class="toolbar">
                 <div class="week-tabs" role="tablist" aria-label="Filter schedule by week">
-                    <button type="button" class="week-btn active" data-week="all">All Weeks</button>
-                    <button type="button" class="week-btn" data-week="1">Week 1 (Dec 14–19)</button>
-                    <button type="button" class="week-btn" data-week="2">Week 2 (Dec 21–26)</button>
-                    <button type="button" class="week-btn" data-week="3">Week 3 (Dec 28–Jan 2)</button>
+                    <button type="button" class="week-btn active" data-week="all">All</button>
+                    <button type="button" class="week-btn" data-week="1">Wk 1 (Dec 14–19)</button>
+                    <button type="button" class="week-btn" data-week="2">Wk 2 (Dec 21–26)</button>
+                    <button type="button" class="week-btn" data-week="3">Wk 3 (Dec 28–Jan 2)</button>
                 </div>
 
                 <div class="toolbar-actions">
-                    <button type="button" class="install-btn" id="install-app-btn">+ Install App</button>
-                    <label class="hide-label">
+                    <span class="mini-progress-pill" id="mini-progress">0%</span>
+                    <button type="button" class="install-btn" id="install-app-btn">+ Install</button>
+                    <label class="hide-label" title="Hide completed days">
                         <input type="checkbox" id="hide-completed">
-                        <span>Hide completed</span>
+                        <span class="hide-text-full">Hide done</span>
+                        <span class="hide-text-short">Hide</span>
                     </label>
-                    <button type="button" class="reset-btn" id="open-reset">Reset Progress</button>
                 </div>
             </div>
         </div>
@@ -789,7 +899,7 @@
         <div class="container">
             <div class="empty-state" id="empty-state">
                 <h3>All readings in this view are completed!</h3>
-                <p>Uncheck "Hide completed" above to review your completed days or read your reflection notes.</p>
+                <p>Uncheck "Hide" in the top bar to review your completed days or read your reflection notes.</p>
             </div>
             <div class="schedule-list" id="schedule-list"></div>
         </div>
@@ -798,8 +908,11 @@
     <footer>
         <div class="container">
             <blockquote>“Draw me; we will run after you.” — Song of Songs 1:4</blockquote>
-            <p>Your checkmarks and reflection notes are saved locally on your device.</p>
-            <div class="offline-pill" id="pwa-status">PWA Ready &bull; Offline Capable</div>
+            <p>Checkmarks and reflection notes are saved locally on your device.</p>
+            <div class="footer-actions">
+                <span class="offline-pill" id="pwa-status">PWA Ready &bull; Offline Capable</span>
+                <button type="button" class="reset-btn" id="open-reset">Reset Progress</button>
+            </div>
         </div>
     </footer>
 
@@ -872,7 +985,7 @@
                             display: 'standalone',
                             orientation: 'portrait-primary',
                             background_color: '#F7F4ED',
-                            theme_color: '#244738',
+                            theme_color: '#1e3a2f',
                             icons: icons
                         };
 
@@ -1322,7 +1435,7 @@
                 }
             ];
 
-            var STORAGE_KEY = 'watchman_nee_lsm_pwa_v5';
+            var STORAGE_KEY = 'watchman_nee_3week_lsm_tracker_v3';
 
             var state = {
                 checked: {},
@@ -1332,10 +1445,10 @@
                 hideCompleted: false
             };
 
-            // Sandbox-safe localStorage helpers
+            // Sandbox-safe localStorage helpers (migrates v5 state if present)
             function loadState() {
                 try {
-                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    var raw = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem('watchman_nee_lsm_pwa_v5');
                     if (raw) {
                         var parsed = JSON.parse(raw);
                         if (parsed && typeof parsed === 'object') {
@@ -1388,9 +1501,13 @@
 
                 var pct = Math.round((completedReadings / totalReadings) * 100);
                 document.getElementById('pct-num').textContent = pct + '%';
+                var miniPill = document.getElementById('mini-progress');
+                if (miniPill) {
+                    miniPill.textContent = pct + '%';
+                }
                 document.getElementById('progress-counts').textContent =
-                    completedReadings + '/' + totalReadings + ' readings \u2022 ' +
-                    completedDays + '/' + readingDays.length + ' days completed';
+                    completedReadings + '/' + totalReadings + ' \u2022 ' +
+                    completedDays + '/' + readingDays.length + ' days';
                 document.getElementById('progress-bar').style.width = pct + '%';
             }
 
