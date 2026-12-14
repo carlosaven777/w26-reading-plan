@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Nee Reading Plan — Song of Songs &amp; Patriarchs</title>
+
+    <!-- PWA & Mobile Home Screen Meta Tags -->
+    <meta name="application-name" content="Nee Reading Plan">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Nee Reading">
+    <meta name="theme-color" content="#244738">
+    <meta name="description" content="3-Week LSM Reading Plan for Watchman Nee's Song of Songs and The God of Abraham, Isaac and Jacob">
+
+    <!-- Embedded SVG App Icon (Forest Green Open Book with Gold Cross & Ribbon) -->
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23244738'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23D4AF37' stroke-width='6' stroke-opacity='0.45'/%3E%3Cpath d='M116 156c0-18 14-32 32-32h92c10 0 16 6 16 16v236c0-10-8-18-18-18h-90c-18 0-32 14-32 32V156z' fill='%23FCFBF8'/%3E%3Cpath d='M396 156c0-18-14-32-32-32h-92c-10 0-16 6-16 16v236c0-10 8-18 18-18h90c18 0 32 14 32 32V156z' fill='%23F0ECE1'/%3E%3Cpath d='M256 140v236' stroke='%23244738' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M186 196v72M162 220h48' stroke='%239E472A' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M292 204h64M292 238h64M292 272h44' stroke='%23244738' stroke-width='12' stroke-linecap='round' stroke-opacity='0.75'/%3E%3Cpath d='M282 358v64l22-16 22 16v-64z' fill='%239E472A'/%3E%3C/svg%3E">
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23244738'/%3E%3Cpath d='M116 156c0-18 14-32 32-32h92c10 0 16 6 16 16v236c0-10-8-18-18-18h-90c-18 0-32 14-32 32V156z' fill='%23FCFBF8'/%3E%3Cpath d='M396 156c0-18-14-32-32-32h-92c-10 0-16 6-16 16v236c0-10 8-18 18-18h90c18 0 32 14 32 32V156z' fill='%23F0ECE1'/%3E%3Cpath d='M186 196v72M162 220h48' stroke='%239E472A' stroke-width='14' stroke-linecap='round'/%3E%3Cpath d='M292 204h64M292 238h64M292 272h44' stroke='%23244738' stroke-width='12' stroke-linecap='round' stroke-opacity='0.75'/%3E%3Cpath d='M282 358v64l22-16 22 16v-64z' fill='%239E472A'/%3E%3C/svg%3E">
+
+    <style>
+        /* Reset & Base Styles — Zero external dependencies for instant offline loading */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-page: #F7F4ED;
+            --bg-card: #FCFBF8;
+            --bg-subtle: #F0ECE1;
+            --bg-pill: #E6DFD0;
+            --border-light: #DFD7C5;
+            --border-strong: #C9BEA7;
+            --text-primary: #181E20;
+            --text-secondary: #465054;
+            --text-muted: #6B767A;
+            --forest: #244738;
+            --forest-dark: #193328;
+            --forest-light: #E6F0EC;
+            --terracotta: #9E472A;
+            --terracotta-light: #F9EBE6;
+            --start-bg: #E5F3EC;
+            --start-text: #164E35;
+            --start-border: #B7DEC9;
+            --end-bg: #FDF1DF;
+            --end-text: #7A4409;
+            --end-border: #F2D3A2;
+            --serif: Georgia, "Times New Roman", Times, serif;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 6px;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: var(--sans);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background-color: rgba(252, 251, 248, 0.97);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 2px 10px rgba(24, 30, 32, 0.04);
+            padding-top: env(safe-area-inset-top);
+        }
+
+        .container {
+            max-width: 880px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .header-inner {
+            padding: 16px 0;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--forest);
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-size: clamp(20px, 3vw, 27px);
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .progress-summary {
+            text-align: right;
+        }
+
+        .progress-pct {
+            font-family: var(--serif);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--forest);
+            line-height: 1;
+        }
+
+        .progress-pct span {
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .progress-detail {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Progress Track */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background-color: var(--bg-pill);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--forest);
+            border-radius: 999px;
+            transition: width 0.3s ease;
+        }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .week-tabs {
+            display: inline-flex;
+            flex-wrap: wrap;
+            background-color: var(--bg-pill);
+            padding: 3px;
+            border-radius: var(--radius-md);
+            gap: 2px;
+        }
+
+        .week-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .week-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .week-btn.active {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hide-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .hide-label:hover {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .hide-label input {
+            accent-color: var(--forest);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .install-btn {
+            display: none;
+            border: none;
+            background-color: var(--forest);
+            color: #FFFFFF;
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .install-btn.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .install-btn:hover {
+            background-color: var(--forest-dark);
+        }
+
+        .reset-btn {
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .reset-btn:hover {
+            border-color: var(--terracotta);
+            color: var(--terracotta);
+            background-color: var(--terracotta-light);
+        }
+
+        /* Main Schedule Area */
+        main {
+            flex: 1;
+            padding: 24px 0 40px;
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 48px 20px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+        }
+
+        .empty-state.visible {
+            display: block;
+        }
+
+        .empty-state h3 {
+            font-family: var(--serif);
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Lord's Day Rest Banner */
+        .rest-banner {
+            background-color: var(--bg-subtle);
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .rest-title {
+            font-family: var(--serif);
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--forest);
+        }
+
+        .rest-sub {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .rest-date {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background-color: var(--bg-card);
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-light);
+        }
+
+        /* Day Card */
+        .day-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 2px 6px rgba(24, 30, 32, 0.03);
+            overflow: hidden;
+            transition: border-color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .day-card.day-done {
+            border-color: var(--start-border);
+            background-color: #FAFDFB;
+        }
+
+        .day-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 12px 18px;
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .day-card.day-done .day-header {
+            background-color: var(--forest-light);
+        }
+
+        .day-meta {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .day-num {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #FFFFFF;
+            background-color: var(--forest);
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .day-date {
+            font-family: var(--serif);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .status-pending {
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+        }
+
+        .status-partial {
+            background-color: var(--end-bg);
+            color: var(--end-text);
+            border: 1px solid var(--end-border);
+        }
+
+        .status-complete {
+            background-color: var(--start-bg);
+            color: var(--start-text);
+            border: 1px solid var(--start-border);
+        }
+
+        .day-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .note-toggle-btn {
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-card);
+            color: var(--text-secondary);
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .note-toggle-btn:hover {
+            border-color: var(--forest);
+            color: var(--forest);
+        }
+
+        .note-toggle-btn.has-note {
+            border-color: var(--forest);
+            background-color: var(--forest-light);
+            color: var(--forest-dark);
+        }
+
+        /* Book Rows */
+        .book-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .book-row:hover {
+            background-color: rgba(240, 236, 225, 0.45);
+        }
+
+        .book-row + .book-row {
+            border-top: 1px solid var(--border-light);
+        }
+
+        .book-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--forest);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .book-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .book-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .book-label-sos {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--terracotta);
+        }
+
+        .book-label-pat {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--forest);
+        }
+
+        .passage-pill {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background-color: var(--bg-pill);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .book-heading {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .book-row.checked .book-heading {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Start & End Inset Box */
+        .markers-box {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .book-row.checked .markers-box {
+            opacity: 0.65;
+        }
+
+        .marker-line {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .marker-line + .marker-line {
+            padding-top: 8px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .badge-start {
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background-color: var(--start-bg);
+            color: var(--start-text);
+            border: 1px solid var(--start-border);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 2px;
+        }
+
+        .badge-end {
+            flex-shrink: 0;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background-color: var(--end-bg);
+            color: var(--end-text);
+            border: 1px solid var(--end-border);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 2px;
+        }
+
+        .marker-text {
+            color: var(--text-primary);
+            line-height: 1.45;
+        }
+
+        /* Reflection Notes Drawer */
+        .notes-drawer {
+            display: none;
+            padding: 14px 18px 16px;
+            background-color: var(--bg-subtle);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .notes-drawer.open {
+            display: block;
+        }
+
+        .notes-drawer label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .notes-drawer textarea {
+            width: 100%;
+            min-height: 70px;
+            padding: 10px 12px;
+            font-family: var(--sans);
+            font-size: 13px;
+            color: var(--text-primary);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            resize: vertical;
+        }
+
+        .notes-drawer textarea:focus {
+            outline: 2px solid var(--forest);
+            border-color: var(--forest);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background-color: rgba(24, 30, 32, 0.5);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            max-width: 400px;
+            width: 100%;
+            padding: 22px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-box h3 {
+            font-family: var(--serif);
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-cancel {
+            border: 1px solid var(--border-strong);
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            border: none;
+            background-color: var(--terracotta);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 16px 32px;
+            border-top: 1px solid var(--border-light);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        footer blockquote {
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 15px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .offline-pill {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--forest);
+            background-color: var(--forest-light);
+            border: 1px solid var(--start-border);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 600px) {
+            .progress-summary {
+                text-align: left;
+                width: 100%;
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                padding-top: 6px;
+                border-top: 1px solid var(--border-light);
+            }
+            .book-row {
+                padding: 14px;
+            }
+            .day-header {
+                padding: 10px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="header-top">
+                <div>
+                    <div class="eyebrow">Watchman Nee (LSM Editions) &bull; Dec 14, 2026 – Jan 2, 2027 (Skipping Lord’s Days)</div>
+                    <h1>Song of Songs &amp; The God of Abraham, Isaac and Jacob</h1>
+                </div>
+                <div class="progress-summary">
+                    <div class="progress-pct"><span id="pct-num" style="font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--forest);">0%</span> <span>complete</span></div>
+                    <div class="progress-detail" id="progress-counts">0/36 readings &bull; 0/18 days completed</div>
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-bar"></div>
+            </div>
+
+            <div class="toolbar">
+                <div class="week-tabs" role="tablist" aria-label="Filter schedule by week">
+                    <button type="button" class="week-btn active" data-week="all">All Weeks</button>
+                    <button type="button" class="week-btn" data-week="1">Week 1 (Dec 14–19)</button>
+                    <button type="button" class="week-btn" data-week="2">Week 2 (Dec 21–26)</button>
+                    <button type="button" class="week-btn" data-week="3">Week 3 (Dec 28–Jan 2)</button>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button type="button" class="install-btn" id="install-app-btn">+ Install App</button>
+                    <label class="hide-label">
+                        <input type="checkbox" id="hide-completed">
+                        <span>Hide completed</span>
+                    </label>
+                    <button type="button" class="reset-btn" id="open-reset">Reset Progress</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="empty-state" id="empty-state">
+                <h3>All readings in this view are completed!</h3>
+                <p>Uncheck "Hide completed" above to review your completed days or read your reflection notes.</p>
+            </div>
+            <div class="schedule-list" id="schedule-list"></div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <blockquote>“Draw me; we will run after you.” — Song of Songs 1:4</blockquote>
+            <p>Your checkmarks and reflection notes are saved locally on your device.</p>
+            <div class="offline-pill" id="pwa-status">PWA Ready &bull; Offline Capable</div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+        <div class="modal-box">
+            <h3 id="reset-title">Reset Reading Progress?</h3>
+            <p>This will clear all 36 reading checkmarks and any saved reflection notes across all 18 days. This cannot be undone.</p>
+            <div class="modal-buttons">
+                <button type="button" class="btn-cancel" id="cancel-reset">Cancel</button>
+                <button type="button" class="btn-danger" id="confirm-reset">Yes, Reset All</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // 1. Dynamic Web App Manifest & PNG Icon Generation for Android/Chrome PWA Installability
+            function setupPWA() {
+                try {
+                    var baseUrl = window.location.href.split('#')[0].split('?')[0];
+                    var svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">' +
+                        '<rect width="512" height="512" rx="112" fill="#244738"/>' +
+                        '<rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#D4AF37" stroke-width="6" stroke-opacity="0.45"/>' +
+                        '<path d="M116 156c0-18 14-32 32-32h92c10 0 16 6 16 16v236c0-10-8-18-18-18h-90c-18 0-32 14-32 32V156z" fill="#FCFBF8"/>' +
+                        '<path d="M396 156c0-18-14-32-32-32h-92c-10 0-16 6-16 16v236c0-10 8-18 18-18h90c18 0 32 14 32 32V156z" fill="#F0ECE1"/>' +
+                        '<path d="M256 140v236" stroke="#244738" stroke-width="8" stroke-linecap="round"/>' +
+                        '<path d="M186 196v72M162 220h48" stroke="#9E472A" stroke-width="14" stroke-linecap="round"/>' +
+                        '<path d="M292 204h64M292 238h64M292 272h44" stroke="#244738" stroke-width="12" stroke-linecap="round" stroke-opacity="0.75"/>' +
+                        '<path d="M282 358v64l22-16 22 16v-64z" fill="#9E472A"/>' +
+                        '</svg>';
+
+                    var svgDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+                    function attachManifest(pngDataUri) {
+                        var icons = [
+                            {
+                                src: svgDataUri,
+                                sizes: 'any',
+                                type: 'image/svg+xml',
+                                purpose: 'any maskable'
+                            }
+                        ];
+
+                        if (pngDataUri) {
+                            icons.unshift({
+                                src: pngDataUri,
+                                sizes: '512x512',
+                                type: 'image/png',
+                                purpose: 'any'
+                            });
+                            icons.push({
+                                src: pngDataUri,
+                                sizes: '192x192',
+                                type: 'image/png',
+                                purpose: 'any'
+                            });
+                            var appleLink = document.getElementById('apple-touch-icon');
+                            if (appleLink) appleLink.setAttribute('href', pngDataUri);
+                        }
+
+                        var manifestObj = {
+                            name: 'Nee Reading Plan — Song of Songs & Patriarchs',
+                            short_name: 'Nee Reading',
+                            description: '3-Week Daily Reading Schedule for Watchman Nee\'s Song of Songs and The God of Abraham, Isaac and Jacob (LSM Editions)',
+                            start_url: baseUrl,
+                            scope: baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1),
+                            display: 'standalone',
+                            orientation: 'portrait-primary',
+                            background_color: '#F7F4ED',
+                            theme_color: '#244738',
+                            icons: icons
+                        };
+
+                        var manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                        var manifestUrl = URL.createObjectURL(manifestBlob);
+                        var linkEl = document.createElement('link');
+                        linkEl.rel = 'manifest';
+                        linkEl.href = manifestUrl;
+                        document.head.appendChild(linkEl);
+                    }
+
+                    // Render crisp 512x512 PNG via offscreen canvas so Chrome Android accepts PWA install criteria
+                    var img = new Image();
+                    img.onload = function () {
+                        try {
+                            var canvas = document.createElement('canvas');
+                            canvas.width = 512;
+                            canvas.height = 512;
+                            var ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, 512, 512);
+                            var pngUri = canvas.toDataURL('image/png');
+                            attachManifest(pngUri);
+                        } catch (err) {
+                            attachManifest(null);
+                        }
+                    };
+                    img.onerror = function () {
+                        attachManifest(null);
+                    };
+                    img.src = svgDataUri;
+
+                    // Cache API & Inline Service Worker Offline Fallback
+                    if ('caches' in window && window.location.protocol.indexOf('http') === 0) {
+                        window.caches.open('nee-reading-plan-v1').then(function (cache) {
+                            cache.add(baseUrl).catch(function () {});
+                        }).catch(function () {});
+                    }
+
+                    if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
+                        var swCode =
+                            "var CACHE_NAME = 'nee-reading-plan-v1';" +
+                            "self.addEventListener('install', function(e) { self.skipWaiting(); });" +
+                            "self.addEventListener('activate', function(e) { e.waitUntil(self.clients.claim()); });" +
+                            "self.addEventListener('fetch', function(e) {" +
+                            "  if (e.request.method !== 'GET') return;" +
+                            "  e.respondWith(" +
+                            "    fetch(e.request).then(function(res) {" +
+                            "      var copy = res.clone();" +
+                            "      caches.open(CACHE_NAME).then(function(c) { c.put(e.request, copy); });" +
+                            "      return res;" +
+                            "    }).catch(function() {" +
+                            "      return caches.match(e.request);" +
+                            "    })" +
+                            "  );" +
+                            "});";
+                        var swBlob = new Blob([swCode], { type: 'application/javascript' });
+                        var swUrl = URL.createObjectURL(swBlob);
+                        navigator.serviceWorker.register(swUrl).catch(function () {
+                            // Blob SW registration is blocked in some browsers; Cache API above still caches the page
+                        });
+                    }
+                } catch (e) {
+                    // Fail safely in restricted preview sandboxes
+                }
+            }
+
+            // Capture Chrome's beforeinstallprompt event to show an in-app "+ Install App" button
+            var deferredInstallPrompt = null;
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                var installBtn = document.getElementById('install-app-btn');
+                if (installBtn) {
+                    installBtn.classList.add('visible');
+                }
+            });
+
+            window.addEventListener('appinstalled', function () {
+                deferredInstallPrompt = null;
+                var installBtn = document.getElementById('install-app-btn');
+                if (installBtn) {
+                    installBtn.classList.remove('visible');
+                }
+                var statusEl = document.getElementById('pwa-status');
+                if (statusEl) {
+                    statusEl.textContent = 'Installed as App \u2022 Offline Ready';
+                }
+            });
+
+            // Complete 18-day schedule with exact LSM headers and contiguous START / END markers
+            var SCHEDULE = [
+                {
+                    id: 'day-1',
+                    dayNum: 1,
+                    week: 1,
+                    dateStr: 'Dec 14, 2026',
+                    dow: 'Monday',
+                    sos: {
+                        header: 'Introduction & Section One: Initial Love and Pursuit',
+                        passage: 'Intro & Song 1:1–1:8',
+                        start: 'Introduction — "Scripture Verses" & "Principles of Interpretation" (Beginning of book)',
+                        end: 'Section One, Subsection 2 ("The Maiden’s Longing and the King’s Answer") — End of commentary on Song 1:8'
+                    },
+                    pat: {
+                        header: 'Foreword / Introduction & Chapter 1: The God of Abraham (Part 1)',
+                        passage: 'Intro & Ch. 1 (Pt. 1)',
+                        start: 'Foreword / Introduction — "The Threefold Aspect of the Triune God & Spiritual Experience" (Beginning of book)',
+                        end: 'Chapter 1, Subheading "The Calling of God and the Response of Faith" — End of section on Gen. 12:1–4'
+                    }
+                },
+                {
+                    id: 'day-2',
+                    dayNum: 2,
+                    week: 1,
+                    dateStr: 'Dec 15, 2026',
+                    dow: 'Tuesday',
+                    sos: {
+                        header: 'Section One: Initial Love and Pursuit (cont.)',
+                        passage: 'Song 1:9–2:7',
+                        start: 'Section One, Subsection 3 ("The Praise of the King and the Maiden’s Response") — Opening commentary on Song 1:9',
+                        end: 'End of Section One ("Rest and Satisfaction") — Closing paragraph on Song 2:7 ("...until he please.")'
+                    },
+                    pat: {
+                        header: 'Chapter 1: The God of Abraham (Part 2)',
+                        passage: 'Ch. 1 (Pt. 2)',
+                        start: 'Chapter 1, Subheading "God as the Source and Father of Faith" — Opening paragraph after Gen. 12:4',
+                        end: 'End of Chapter 1 ("Everything Originating from God") — Final paragraph of Chapter 1'
+                    }
+                },
+                {
+                    id: 'day-3',
+                    dayNum: 3,
+                    week: 1,
+                    dateStr: 'Dec 16, 2026',
+                    dow: 'Wednesday',
+                    sos: {
+                        header: 'Section Two: Deliverance from the Self',
+                        passage: 'Song 2:8–2:13',
+                        start: 'Section Two Header ("Deliverance from the Self") — Subsection 1 ("The Resurrection Power of the Beloved") on Song 2:8',
+                        end: 'Section Two, Subsection 2 ("The Call to Arise and Come Away") — End of commentary on Song 2:13'
+                    },
+                    pat: {
+                        header: 'Chapter 2: Abraham’s Experience of God (Part 1)',
+                        passage: 'Ch. 2 (Pt. 1)',
+                        start: 'Chapter 2 Header ("Abraham’s Experience of God") — Opening subheading "The Altar and the Tent"',
+                        end: 'Chapter 2, Subheading "Knowing God as the Most High God, Possessor of Heaven and Earth" — End of Gen. 14–15 section'
+                    }
+                },
+                {
+                    id: 'day-4',
+                    dayNum: 4,
+                    week: 1,
+                    dateStr: 'Dec 17, 2026',
+                    dow: 'Thursday',
+                    sos: {
+                        header: 'Section Two: Deliverance from the Self (cont.)',
+                        passage: 'Song 2:14–3:5',
+                        start: 'Section Two, Subsection 3 ("The Call of the Cross and the Clefts of the Rock") — Opening commentary on Song 2:14',
+                        end: 'End of Section Two ("Seeking and Finding the Beloved") — Closing paragraph on Song 3:5'
+                    },
+                    pat: {
+                        header: 'Chapter 2: Abraham’s Experience of God (Part 2)',
+                        passage: 'Ch. 2 (Pt. 2)',
+                        start: 'Chapter 2, Subheading "The Rejection of Ishmael and the Birth of Isaac" — Opening paragraph on Gen. 16–17',
+                        end: 'End of Chapter 2 ("The Offering of Isaac and Knowing God in Resurrection") — Final paragraph of Chapter 2'
+                    }
+                },
+                {
+                    id: 'day-5',
+                    dayNum: 5,
+                    week: 1,
+                    dateStr: 'Dec 18, 2026',
+                    dow: 'Friday',
+                    sos: {
+                        header: 'Section Three: Called to Ascension',
+                        passage: 'Song 3:6–4:6',
+                        start: 'Section Three Header ("Called to Ascension") — Subsection 1 ("Union with the King in Ascension") on Song 3:6',
+                        end: 'Section Three, Subsection 2 ("The Maiden’s Beauty in the New Creation") — End of commentary on Song 4:6'
+                    },
+                    pat: {
+                        header: 'Chapter 3: The God of Isaac (Part 1)',
+                        passage: 'Ch. 3 (Pt. 1)',
+                        start: 'Chapter 3 Header ("The God of Isaac") — Opening subheading "The Son Who Receives All from the Father"',
+                        end: 'Chapter 3, Subheading "Inheritance Rather Than Striving" — End of section on Gen. 24 (Rebekah brought to Isaac)'
+                    }
+                },
+                {
+                    id: 'day-6',
+                    dayNum: 6,
+                    week: 1,
+                    dateStr: 'Dec 19, 2026',
+                    dow: 'Saturday',
+                    sos: {
+                        header: 'Section Three: Called to Ascension (cont.)',
+                        passage: 'Song 4:7–4:15',
+                        start: 'Section Three, Subsection 3 ("The Call to Leave Lebanon and Look from the Heavenly Heights") — Opening commentary on Song 4:7',
+                        end: 'End of Section Three ("An Enclosed Garden and a Sealed Fountain") — Closing paragraph on Song 4:15'
+                    },
+                    pat: {
+                        header: 'Chapter 3: The God of Isaac (Part 2)',
+                        passage: 'Ch. 3 (Pt. 2)',
+                        start: 'Chapter 3, Subheading "Everything Enjoyed in Grace" — Opening paragraph following Gen. 24',
+                        end: 'End of Chapter 3 ("Christ as the Inheritance of the Believers") — Final paragraph of Chapter 3'
+                    }
+                },
+                {
+                    type: 'rest',
+                    week: 1,
+                    dateStr: 'Sunday, Dec 20, 2026',
+                    title: 'Lord’s Day Rest & Catch-Up',
+                    subtitle: 'No scheduled reading today. Pause to review Week 1 notes, catch up if needed, and rest in the Lord.'
+                },
+                {
+                    id: 'day-7',
+                    dayNum: 7,
+                    week: 2,
+                    dateStr: 'Dec 21, 2026',
+                    dow: 'Monday',
+                    sos: {
+                        header: 'Section Four: The Call of the Cross after Resurrection',
+                        passage: 'Song 4:16–5:1',
+                        start: 'Section Four Header ("The Call of the Cross after Resurrection") — Subsection 1 ("The Maiden’s Prayer and the Beloved’s Acceptance") on Song 4:16',
+                        end: 'End of Subsection 1 ("Eating His Honeycomb and Drinking His Wine") — Closing paragraph on Song 5:1'
+                    },
+                    pat: {
+                        header: 'Chapter 4: Isaac’s Experience of God (Part 1)',
+                        passage: 'Ch. 4 (Pt. 1)',
+                        start: 'Chapter 4 Header ("Isaac’s Experience of God") — Opening subheading "Dwelling in the Land of Promise"',
+                        end: 'Chapter 4, Subheading "Digging Again the Wells of Abraham" — End of commentary on Gen. 26:12–22 (Esek, Sitnah, Rehoboth)'
+                    }
+                },
+                {
+                    id: 'day-8',
+                    dayNum: 8,
+                    week: 2,
+                    dateStr: 'Dec 22, 2026',
+                    dow: 'Tuesday',
+                    sos: {
+                        header: 'Section Four: The Call of the Cross after Resurrection (cont.)',
+                        passage: 'Song 5:2–5:8',
+                        start: 'Section Four, Subsection 2 ("The Deeper Call of the Cross and the Maiden’s Hesitation") — Opening commentary on Song 5:2',
+                        end: 'End of Subsection 2 ("Lovesick and Seeking the Beloved") — Closing paragraph on Song 5:8'
+                    },
+                    pat: {
+                        header: 'Chapter 4: Isaac’s Experience of God (Part 2)',
+                        passage: 'Ch. 4 (Pt. 2)',
+                        start: 'Chapter 4, Subheading "Beersheba and the Covenant of Peace" — Opening paragraph on Gen. 26:23–33',
+                        end: 'End of Chapter 4 ("The Weakness of the Flesh in Isaac’s Old Age") — Final paragraph of Chapter 4 (Gen. 27)'
+                    }
+                },
+                {
+                    id: 'day-9',
+                    dayNum: 9,
+                    week: 2,
+                    dateStr: 'Dec 23, 2026',
+                    dow: 'Wednesday',
+                    sos: {
+                        header: 'Section Four: The Call of the Cross after Resurrection (cont.)',
+                        passage: 'Song 5:9–6:3',
+                        start: 'Section Four, Subsection 3 ("The Maiden’s Praise of the Beloved and Restoration of Communion") — Opening commentary on Song 5:9',
+                        end: 'End of Section Four ("I Am My Beloved’s, and My Beloved Is Mine") — Closing paragraph on Song 6:3'
+                    },
+                    pat: {
+                        header: 'Chapter 5: The God of Jacob (Part 1)',
+                        passage: 'Ch. 5 (Pt. 1)',
+                        start: 'Chapter 5 Header ("The God of Jacob") — Opening subheading "God’s Sovereign Selection Before Birth"',
+                        end: 'Chapter 5, Subheading "The Discipline of the Holy Spirit" — End of section contrasting Jacob and Esau (Rom. 9)'
+                    }
+                },
+                {
+                    id: 'day-10',
+                    dayNum: 10,
+                    week: 2,
+                    dateStr: 'Dec 24, 2026',
+                    dow: 'Thursday',
+                    sos: {
+                        header: 'Section Five: The Work of God',
+                        passage: 'Song 6:4–6:13',
+                        start: 'Section Five Header ("The Work of God") — Subsection 1 ("The Sanctuary and the Spiritual Warfare") on Song 6:4',
+                        end: 'End of Subsection 1 ("The Dance of Two Camps / Mahanaim") — Closing paragraph on Song 6:13'
+                    },
+                    pat: {
+                        header: 'Chapter 5: The God of Jacob (Part 2)',
+                        passage: 'Ch. 5 (Pt. 2)',
+                        start: 'Chapter 5, Subheading "God’s Purpose in Dealing with the Natural Life" — Opening paragraph following Rom. 9 section',
+                        end: 'End of Chapter 5 ("From Supplanter to Prince with God") — Final paragraph of Chapter 5'
+                    }
+                },
+                {
+                    id: 'day-11',
+                    dayNum: 11,
+                    week: 2,
+                    dateStr: 'Dec 25, 2026',
+                    dow: 'Friday',
+                    sos: {
+                        header: 'Section Five: The Work of God (cont.)',
+                        passage: 'Song 7:1–7:9',
+                        start: 'Section Five, Subsection 2 ("The Equipment of the Worker / The Beauty of the Shulammite") — Opening commentary on Song 7:1',
+                        end: 'End of Subsection 2 ("The Palate Like the Best Wine") — Closing paragraph on Song 7:9'
+                    },
+                    pat: {
+                        header: 'Chapter 6: Jacob’s Natural Disposition (Part 1)',
+                        passage: 'Ch. 6 (Pt. 1)',
+                        start: 'Chapter 6 Header ("Jacob’s Natural Disposition") — Opening subheading "Grasping the Heel in the Womb"',
+                        end: 'Chapter 6, Subheading "Buying the Birthright with Red Pottage" — End of commentary on Gen. 25:27–34'
+                    }
+                },
+                {
+                    id: 'day-12',
+                    dayNum: 12,
+                    week: 2,
+                    dateStr: 'Dec 26, 2026',
+                    dow: 'Saturday',
+                    sos: {
+                        header: 'Section Five: The Work of God (cont.)',
+                        passage: 'Song 7:10–7:13',
+                        start: 'Section Five, Subsection 3 ("Working Together with the Lord in the Field and Villages") — Opening commentary on Song 7:10',
+                        end: 'End of Section Five ("All Manner of Precious Fruits Laid Up for the Beloved") — Closing paragraph on Song 7:13'
+                    },
+                    pat: {
+                        header: 'Chapter 6: Jacob’s Natural Disposition (Part 2)',
+                        passage: 'Ch. 6 (Pt. 2)',
+                        start: 'Chapter 6, Subheading "Stealing the Blessing by Deceit" — Opening paragraph on Gen. 27',
+                        end: 'End of Chapter 6 ("The Necessity of God’s Hand Against the Flesh") — Final paragraph of Chapter 6'
+                    }
+                },
+                {
+                    type: 'rest',
+                    week: 2,
+                    dateStr: 'Sunday, Dec 27, 2026',
+                    title: 'Lord’s Day Rest & Catch-Up',
+                    subtitle: 'No scheduled reading today. Reflect on Week 2 and prepare your heart for the final week.'
+                },
+                {
+                    id: 'day-13',
+                    dayNum: 13,
+                    week: 3,
+                    dateStr: 'Dec 28, 2026',
+                    dow: 'Monday',
+                    sos: {
+                        header: 'Section Six: The Groaning of the Flesh',
+                        passage: 'Song 8:1–8:4',
+                        start: 'Section Six Header ("The Groaning of the Flesh") — Subsection 1 ("Longing for Full Freedom from the Body of Flesh") on Song 8:1',
+                        end: 'End of Subsection 1 ("Charging the Daughters of Jerusalem") — Closing paragraph on Song 8:4'
+                    },
+                    pat: {
+                        header: 'Chapter 7: God’s Dealing with Jacob (Part 1)',
+                        passage: 'Ch. 7 (Pt. 1)',
+                        start: 'Chapter 7 Header ("God’s Dealing with Jacob") — Opening subheading "Fleeing to Haran and the Dream at Bethel" (Gen. 28)',
+                        end: 'Chapter 7, Subheading "Twenty Years Under Laban’s Hand" — End of commentary on Gen. 29–30'
+                    }
+                },
+                {
+                    id: 'day-14',
+                    dayNum: 14,
+                    week: 3,
+                    dateStr: 'Dec 29, 2026',
+                    dow: 'Tuesday',
+                    sos: {
+                        header: 'Section Six: The Groaning of the Flesh (cont.)',
+                        passage: 'Song 8:5',
+                        start: 'Section Six, Subsection 2 ("Coming Up from the Wilderness Leaning on the Beloved") — Opening commentary on Song 8:5a',
+                        end: 'End of Subsection 2 ("Awakened Under the Apple Tree") — Closing paragraph on Song 8:5b'
+                    },
+                    pat: {
+                        header: 'Chapter 7: God’s Dealing with Jacob (Part 2)',
+                        passage: 'Ch. 7 (Pt. 2)',
+                        start: 'Chapter 7, Subheading "Returning to Canaan and the Crisis at Jabbok" — Opening paragraph on Gen. 31–32',
+                        end: 'End of Chapter 7 ("Peniel: The Touch on the Hollow of the Thigh") — Final paragraph of Chapter 7 (Gen. 32:24–32)'
+                    }
+                },
+                {
+                    id: 'day-15',
+                    dayNum: 15,
+                    week: 3,
+                    dateStr: 'Dec 30, 2026',
+                    dow: 'Wednesday',
+                    sos: {
+                        header: 'Section Six: The Groaning of the Flesh (cont.)',
+                        passage: 'Song 8:6–8:7',
+                        start: 'Section Six, Subsection 3 ("Set as a Seal Upon the Heart and Arm") — Opening commentary on Song 8:6',
+                        end: 'End of Subsection 3 ("Love as Strong as Death") — Closing paragraph on Song 8:7'
+                    },
+                    pat: {
+                        header: 'Chapter 8: Jacob’s Transformation (Part 1)',
+                        passage: 'Ch. 8 (Pt. 1)',
+                        start: 'Chapter 8 Header ("Jacob’s Transformation") — Opening subheading "Limping After Peniel and Meeting Esau" (Gen. 33)',
+                        end: 'Chapter 8, Subheading "Lingering at Succoth and Shechem" — End of commentary on Gen. 33:17–34:31'
+                    }
+                },
+                {
+                    id: 'day-16',
+                    dayNum: 16,
+                    week: 3,
+                    dateStr: 'Dec 31, 2026',
+                    dow: 'Thursday',
+                    sos: {
+                        header: 'Section Six: The Groaning of the Flesh (cont.)',
+                        passage: 'Song 8:8–8:12',
+                        start: 'Section Six, Subsection 4 ("Care for the Little Sister and the Stewardship of the Vineyard") — Opening commentary on Song 8:8',
+                        end: 'End of Subsection 4 ("My Vineyard, Which Is Mine, Is Before Me") — Closing paragraph on Song 8:12'
+                    },
+                    pat: {
+                        header: 'Chapter 8: Jacob’s Transformation (Part 2)',
+                        passage: 'Ch. 8 (Pt. 2)',
+                        start: 'Chapter 8, Subheading "Arising to Go Up to Bethel and Putting Away Foreign Gods" — Opening paragraph on Gen. 35:1–15',
+                        end: 'End of Chapter 8 ("The Death of Rachel and the Loss of Joseph") — Final paragraph of Chapter 8 (Gen. 35:16–37:36)'
+                    }
+                },
+                {
+                    id: 'day-17',
+                    dayNum: 17,
+                    week: 3,
+                    dateStr: 'Jan 1, 2027',
+                    dow: 'Friday',
+                    sos: {
+                        header: 'Section Six: The Groaning of the Flesh (cont.)',
+                        passage: 'Song 8:13–8:14',
+                        start: 'Section Six, Subsection 5 ("The Companions Listening and the Final Prayer for the Lord’s Return") — Opening commentary on Song 8:13',
+                        end: 'End of Book ("Make Haste, My Beloved... Upon the Mountains of Spices") — Final paragraph of Song of Songs (Song 8:14)'
+                    },
+                    pat: {
+                        header: 'Chapter 9: Jacob’s Maturity (Part 1)',
+                        passage: 'Ch. 9 (Pt. 1)',
+                        start: 'Chapter 9 Header ("Jacob’s Maturity") — Opening subheading "Releasing Benjamin and Going Down to Egypt" (Gen. 43–46)',
+                        end: 'Chapter 9, Subheading "Jacob Blessing Pharaoh" — End of commentary on Gen. 47:7–10'
+                    }
+                },
+                {
+                    id: 'day-18',
+                    dayNum: 18,
+                    week: 3,
+                    dateStr: 'Jan 2, 2027',
+                    dow: 'Saturday',
+                    sos: {
+                        header: 'Section Six & Comprehensive Review (Sections One–Six)',
+                        passage: 'Song 1–8 Review',
+                        start: 'Review — Re-read Introduction "Divisions of the Book" & your personal notes from Sections One–Three',
+                        end: 'Review — Re-read your personal notes from Sections Four–Six & Song 8:13–14'
+                    },
+                    pat: {
+                        header: 'Chapter 9: Jacob’s Maturity (Part 2)',
+                        passage: 'Ch. 9 (Pt. 2)',
+                        start: 'Chapter 9, Subheading "Worshiping Leaning on the Top of His Staff and Blessing Joseph’s Sons" — Opening paragraph on Gen. 47:31–48:22',
+                        end: 'End of Book ("Prophesying Over the Twelve Tribes and Dying in Faith") — Final paragraph of Chapter 9 (Gen. 49)'
+                    }
+                }
+            ];
+
+            var STORAGE_KEY = 'watchman_nee_lsm_pwa_v5';
+
+            var state = {
+                checked: {},
+                notes: {},
+                openNotes: {},
+                week: 'all',
+                hideCompleted: false
+            };
+
+            // Sandbox-safe localStorage helpers
+            function loadState() {
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            state.checked = parsed.checked || {};
+                            state.notes = parsed.notes || {};
+                            state.week = parsed.week || 'all';
+                            state.hideCompleted = Boolean(parsed.hideCompleted);
+                        }
+                    }
+                } catch (e) {
+                    // Fail silently in restricted sandboxes; state stays in memory
+                }
+            }
+
+            function saveState() {
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        checked: state.checked,
+                        notes: state.notes,
+                        week: state.week,
+                        hideCompleted: state.hideCompleted
+                    }));
+                } catch (e) {
+                    // Fail silently in restricted sandboxes
+                }
+            }
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            function updateProgress() {
+                var readingDays = SCHEDULE.filter(function (item) { return item.type !== 'rest'; });
+                var totalReadings = readingDays.length * 2; // 36
+                var completedReadings = 0;
+                var completedDays = 0;
+
+                readingDays.forEach(function (day) {
+                    var sosDone = Boolean(state.checked[day.id + '-sos']);
+                    var patDone = Boolean(state.checked[day.id + '-pat']);
+                    if (sosDone) completedReadings++;
+                    if (patDone) completedReadings++;
+                    if (sosDone && patDone) completedDays++;
+                });
+
+                var pct = Math.round((completedReadings / totalReadings) * 100);
+                document.getElementById('pct-num').textContent = pct + '%';
+                document.getElementById('progress-counts').textContent =
+                    completedReadings + '/' + totalReadings + ' readings \u2022 ' +
+                    completedDays + '/' + readingDays.length + ' days completed';
+                document.getElementById('progress-bar').style.width = pct + '%';
+            }
+
+            function render() {
+                var listEl = document.getElementById('schedule-list');
+                var emptyEl = document.getElementById('empty-state');
+                var htmlParts = [];
+                var visibleDaysCount = 0;
+
+                SCHEDULE.forEach(function (item) {
+                    if (state.week !== 'all' && String(item.week) !== state.week) {
+                        return;
+                    }
+
+                    if (item.type === 'rest') {
+                        htmlParts.push(
+                            '<div class="rest-banner">' +
+                                '<div>' +
+                                    '<div class="rest-title">' + escapeHtml(item.title) + '</div>' +
+                                    '<div class="rest-sub">' + escapeHtml(item.subtitle) + '</div>' +
+                                '</div>' +
+                                '<div class="rest-date">' + escapeHtml(item.dateStr) + '</div>' +
+                            '</div>'
+                        );
+                        return;
+                    }
+
+                    var sosDone = Boolean(state.checked[item.id + '-sos']);
+                    var patDone = Boolean(state.checked[item.id + '-pat']);
+                    var bothDone = sosDone && patDone;
+
+                    if (state.hideCompleted && bothDone) {
+                        return;
+                    }
+
+                    visibleDaysCount++;
+
+                    var statusClass = bothDone ? 'status-complete' : (sosDone || patDone ? 'status-partial' : 'status-pending');
+                    var statusText = bothDone ? 'Completed (2/2)' : (sosDone || patDone ? 'In Progress (1/2)' : '0/2 Read');
+                    var noteText = state.notes[item.id] || '';
+                    var hasNote = noteText.trim().length > 0;
+                    var isNoteOpen = Boolean(state.openNotes[item.id]) || hasNote;
+
+                    htmlParts.push(
+                        '<article class="day-card' + (bothDone ? ' day-done' : '') + '">' +
+                            '<div class="day-header">' +
+                                '<div class="day-meta">' +
+                                    '<span class="day-num">Day ' + item.dayNum + '</span>' +
+                                    '<span class="day-date">' + escapeHtml(item.dow) + ', ' + escapeHtml(item.dateStr) + '</span>' +
+                                    '<span class="status-badge ' + statusClass + '">' + statusText + '</span>' +
+                                '</div>' +
+                                '<div class="day-actions">' +
+                                    '<button type="button" class="note-toggle-btn' + (hasNote ? ' has-note' : '') + '" data-toggle-note="' + item.id + '">' +
+                                        (hasNote ? 'Notes (Saved)' : '+ Reflection Notes') +
+                                    '</button>' +
+                                '</div>' +
+                            '</div>' +
+
+                            '<div>' +
+                                '<!-- Book 1: Song of Songs -->' +
+                                '<label class="book-row' + (sosDone ? ' checked' : '') + '">' +
+                                    '<input type="checkbox" class="book-checkbox" data-check="' + item.id + '-sos"' + (sosDone ? ' checked' : '') + '>' +
+                                    '<div class="book-content">' +
+                                        '<div class="book-top">' +
+                                            '<span class="book-label-sos">Song of Songs (LSM Edition)</span>' +
+                                            '<span class="passage-pill">' + escapeHtml(item.sos.passage) + '</span>' +
+                                        '</div>' +
+                                        '<div class="book-heading">' + escapeHtml(item.sos.header) + '</div>' +
+                                        '<div class="markers-box">' +
+                                            '<div class="marker-line">' +
+                                                '<span class="badge-start">Start</span>' +
+                                                '<span class="marker-text">' + escapeHtml(item.sos.start) + '</span>' +
+                                            '</div>' +
+                                            '<div class="marker-line">' +
+                                                '<span class="badge-end">End</span>' +
+                                                '<span class="marker-text">' + escapeHtml(item.sos.end) + '</span>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</label>' +
+
+                                '<!-- Book 2: The God of Abraham, Isaac and Jacob -->' +
+                                '<label class="book-row' + (patDone ? ' checked' : '') + '">' +
+                                    '<input type="checkbox" class="book-checkbox" data-check="' + item.id + '-pat"' + (patDone ? ' checked' : '') + '>' +
+                                    '<div class="book-content">' +
+                                        '<div class="book-top">' +
+                                            '<span class="book-label-pat">The God of Abraham, Isaac &amp; Jacob (LSM Edition)</span>' +
+                                            '<span class="passage-pill">' + escapeHtml(item.pat.passage) + '</span>' +
+                                        '</div>' +
+                                        '<div class="book-heading">' + escapeHtml(item.pat.header) + '</div>' +
+                                        '<div class="markers-box">' +
+                                            '<div class="marker-line">' +
+                                                '<span class="badge-start">Start</span>' +
+                                                '<span class="marker-text">' + escapeHtml(item.pat.start) + '</span>' +
+                                            '</div>' +
+                                            '<div class="marker-line">' +
+                                                '<span class="badge-end">End</span>' +
+                                                '<span class="marker-text">' + escapeHtml(item.pat.end) + '</span>' +
+                                            '</div>' +
+                                        '</div>' +
+                                    '</div>' +
+                                '</label>' +
+                            '</div>' +
+
+                            '<div class="notes-drawer' + (isNoteOpen ? ' open' : '') + '" id="drawer-' + item.id + '">' +
+                                '<label for="note-' + item.id + '">Reflection / Prayer Notes</label>' +
+                                '<textarea id="note-' + item.id + '" data-note="' + item.id + '" placeholder="Record key light, verses, or prayer from today’s reading...">' + escapeHtml(noteText) + '</textarea>' +
+                            '</div>' +
+                        '</article>'
+                    );
+                });
+
+                listEl.innerHTML = htmlParts.join('');
+
+                if (visibleDaysCount === 0) {
+                    emptyEl.classList.add('visible');
+                } else {
+                    emptyEl.classList.remove('visible');
+                }
+            }
+
+            function syncToolbar() {
+                var btns = document.querySelectorAll('.week-btn');
+                for (var i = 0; i < btns.length; i++) {
+                    if (btns[i].getAttribute('data-week') === state.week) {
+                        btns[i].classList.add('active');
+                    } else {
+                        btns[i].classList.remove('active');
+                    }
+                }
+                document.getElementById('hide-completed').checked = state.hideCompleted;
+            }
+
+            function initEvents() {
+                var listEl = document.getElementById('schedule-list');
+
+                var installBtn = document.getElementById('install-app-btn');
+                if (installBtn) {
+                    installBtn.addEventListener('click', function () {
+                        if (deferredInstallPrompt) {
+                            deferredInstallPrompt.prompt();
+                            deferredInstallPrompt.userChoice.then(function () {
+                                deferredInstallPrompt = null;
+                                installBtn.classList.remove('visible');
+                            });
+                        }
+                    });
+                }
+
+                listEl.addEventListener('change', function (e) {
+                    var key = e.target.getAttribute('data-check');
+                    if (key) {
+                        state.checked[key] = e.target.checked;
+                        saveState();
+                        updateProgress();
+                        render();
+                    }
+                });
+
+                listEl.addEventListener('click', function (e) {
+                    var btn = e.target.closest('[data-toggle-note]');
+                    if (btn) {
+                        var dayId = btn.getAttribute('data-toggle-note');
+                        var drawer = document.getElementById('drawer-' + dayId);
+                        if (drawer) {
+                            var willOpen = !drawer.classList.contains('open');
+                            state.openNotes[dayId] = willOpen;
+                            drawer.classList.toggle('open', willOpen);
+                            if (willOpen) {
+                                var ta = document.getElementById('note-' + dayId);
+                                if (ta) ta.focus();
+                            }
+                        }
+                    }
+                });
+
+                listEl.addEventListener('input', function (e) {
+                    var dayId = e.target.getAttribute('data-note');
+                    if (dayId) {
+                        state.notes[dayId] = e.target.value;
+                        saveState();
+                    }
+                });
+
+                var weekBtns = document.querySelectorAll('.week-btn');
+                for (var i = 0; i < weekBtns.length; i++) {
+                    weekBtns[i].addEventListener('click', function () {
+                        state.week = this.getAttribute('data-week');
+                        saveState();
+                        syncToolbar();
+                        render();
+                    });
+                }
+
+                document.getElementById('hide-completed').addEventListener('change', function (e) {
+                    state.hideCompleted = e.target.checked;
+                    saveState();
+                    render();
+                });
+
+                var modal = document.getElementById('reset-modal');
+                document.getElementById('open-reset').addEventListener('click', function () {
+                    modal.classList.add('open');
+                });
+                document.getElementById('cancel-reset').addEventListener('click', function () {
+                    modal.classList.remove('open');
+                });
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('open');
+                    }
+                });
+                document.getElementById('confirm-reset').addEventListener('click', function () {
+                    state.checked = {};
+                    state.notes = {};
+                    state.openNotes = {};
+                    state.hideCompleted = false;
+                    saveState();
+                    syncToolbar();
+                    updateProgress();
+                    render();
+                    modal.classList.remove('open');
+                });
+            }
+
+            setupPWA();
+            loadState();
+            syncToolbar();
+            updateProgress();
+            render();
+            initEvents();
+        })();
+    </script>
+</body>
+</html>
